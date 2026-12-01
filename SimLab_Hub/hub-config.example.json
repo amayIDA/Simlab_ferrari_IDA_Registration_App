@@ -1,0 +1,6 @@
+{
+  "port": 8780,
+  "pin": "1234",
+  "leaderboard_port": 8781,
+  "admin_pin": ""
+}

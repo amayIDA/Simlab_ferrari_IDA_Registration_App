@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>LIWA 2027 Analytics</title>
+<link rel="preload" href="assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/admin.css">
+</head>
+<body>
+<div class="dunes" id="dunes"></div>
+
+<header class="top">
+  <img class="fw" src="assets/ferrari-world.png" alt="Ferrari World Yas Island, Abu Dhabi">
+  <h1 class="wide">Analytics</h1>
+  <img class="liwa" src="assets/liwa2027.svg" alt="LIWA 2027">
+</header>
+
+<!-- PIN gate -->
+<section class="gate" id="gate">
+  <form id="gateForm" autocomplete="off">
+    <label class="wide" for="gatePin">Admin PIN</label>
+    <input id="gatePin" type="password" inputmode="numeric" autocomplete="off" maxlength="12">
+    <button class="go" type="submit"><span>Open</span></button>
+    <p class="err" id="gateErr"></p>
+  </form>
+</section>
+
+<main class="dash" id="dash" hidden>
+  <div class="filters">
+    <div class="days" id="days" role="tablist" aria-label="Day"></div>
+    <span class="updated" id="updated"></span>
+    <a class="pill" id="csv" target="_blank">Export drivers (CSV)</a>
+    <button class="pill" id="lock">Lock</button>
+  </div>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="card wide-card">
+    <div class="card-head"><h2>Peak times: matches by hour</h2><div class="legend" id="legHours"></div></div>
+    <div class="chart" id="cHours"></div>
+    <details><summary>Show as table</summary><div class="tbl" id="tHours"></div></details>
+  </section>
+
+  <div class="grid2">
+    <section class="card">
+      <div class="card-head"><h2>Registrations by hour</h2></div>
+      <div class="chart" id="cReg"></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>Matches by seat</h2></div>
+      <div class="chart" id="cSeats"></div>
+    </section>
+  </div>
+
+  <div class="grid2">
+    <section class="card">
+      <div class="card-head"><h2>Matches by day</h2><div class="legend" id="legDays"></div></div>
+      <div class="chart" id="cDays"></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>By race type</h2></div>
+      <div class="modes" id="modes"></div>
+    </section>
+  </div>
+
+  <section class="card wide-card">
+    <div class="card-head"><h2>Drivers</h2><input class="field" id="q" type="search" placeholder="Search name, mobile, code"></div>
+    <div class="people" id="people"></div>
+  </section>
+</main>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script src="assets/common.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>

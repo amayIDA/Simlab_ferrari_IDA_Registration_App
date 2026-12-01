@@ -1,0 +1,10 @@
+# Event data: registrations (names, phone numbers), laps and the database stay on PC10, never in git
+SimLab_Hub/data/
+SimLab_Hub/db/
+# The real config holds the staff PIN; copy hub-config.example.json to hub-config.json on PC10
+SimLab_Hub/hub-config.json
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+Thumbs.db
+.DS_Store

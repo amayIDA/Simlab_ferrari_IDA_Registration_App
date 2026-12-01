@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>LIWA 2027 Broadcast</title>
+<link rel="preload" href="assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/broadcast.css">
+</head>
+<body>
+<div class="dunes" id="dunes"></div>
+
+<header class="top">
+  <img class="fw" src="assets/ferrari-world.png" alt="Ferrari World Yas Island, Abu Dhabi">
+  <h1 class="wide">Broadcast</h1>
+  <div class="right"><span class="sig" id="sig" title="TV PC"><i></i><span id="sigTxt">TV PC</span></span><img class="liwa" src="assets/liwa2027.svg" alt="LIWA 2027"></div>
+</header>
+
+<!-- PIN (shared with the tablet app on the same device) -->
+<section class="gate" id="gate" hidden>
+  <form id="gateForm" autocomplete="off">
+    <label class="wide" for="gatePin">Staff PIN</label>
+    <input id="gatePin" type="password" inputmode="numeric" maxlength="12">
+    <button class="go" type="submit"><span>Open</span></button>
+    <p class="err" id="gateErr"></p>
+  </form>
+</section>
+
+<main class="bc" id="bc" hidden>
+  <section class="air" id="air">
+    <span class="tag">On air</span>
+    <span class="air-pc wide num" id="airPc"></span>
+    <span class="air-name wide" id="airName"></span>
+    <span class="air-cam"><small>Camera</small><b id="airCam"></b></span>
+    <span class="air-mode"><small>Director</small><b id="airMode"></b></span>
+    <button class="auto" id="autoBtn">Back to auto</button>
+  </section>
+
+  <p class="note" id="note" hidden></p>
+
+  <section class="pcs" id="pcs" aria-label="Choose who to watch by PC"></section>
+
+  <section class="cams">
+    <div class="cam-row" id="cams"></div>
+    <button class="cam next" id="nextCam">Next camera</button>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/common.js"></script>
+<script src="assets/broadcast.js"></script>
+</body>
+</html>

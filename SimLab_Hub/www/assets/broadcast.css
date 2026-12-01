@@ -1,0 +1,85 @@
+/* LIWA 2027 broadcast remote: pick who the TV shows, by PC number */
+body { overflow-y: auto; }
+
+.top { position: relative; z-index: 3; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 20px max(28px, env(safe-area-inset-right)) 14px max(28px, env(safe-area-inset-left)); }
+.top .fw { height: 46px; }
+.top h1 { margin: 0; font-weight: 900; font-size: 30px; }
+.top .right { justify-self: end; display: flex; align-items: center; gap: 22px; }
+.top .liwa { height: 46px; }
+.sig { display: flex; align-items: center; gap: 9px; color: var(--steel); font-size: 15px; font-weight: 600; }
+.sig i { width: 11px; height: 11px; border-radius: 50%; background: var(--steel); }
+.sig.ok i { background: var(--verde); box-shadow: 0 0 12px var(--verde); }
+.sig.bad i { background: var(--rosso-hot); }
+
+.gate { position: relative; z-index: 2; min-height: 70vh; display: grid; place-items: center; }
+.gate[hidden] { display: none; }
+.gate form { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.gate label { font-weight: 800; font-size: 34px; }
+.gate input { width: 260px; height: 72px; text-align: center; font-size: 40px; letter-spacing: .3em; background: #0e0e0f; border: 1px solid #333; outline: none; color: var(--bianco); }
+.gate input:focus { border-color: var(--rosso); }
+.gate .err { min-height: 24px; margin: 0; color: var(--giallo); font-size: 18px; }
+.go { display: inline-flex; align-items: center; justify-content: center; height: 72px; min-width: 220px; padding: 0 44px; background: var(--rosso); color: #fff;
+  clip-path: polygon(18px 0, 100% 0, calc(100% - 18px) 100%, 0 100%); font-stretch: 125%; font-weight: 800; font-size: 22px; }
+
+.bc { position: relative; z-index: 2; padding: 6px max(28px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(28px, env(safe-area-inset-left)); display: flex; flex-direction: column; gap: 18px; max-width: 1500px; margin: 0 auto; }
+.bc[hidden] { display: none; }
+
+/* on air strip */
+.air { display: grid; grid-template-columns: auto auto 1fr auto auto auto; align-items: center; gap: 26px; padding: 16px 22px; background: rgba(12,12,13,.92); border-left: 8px solid var(--rosso); }
+.air .tag { background: var(--rosso); color: #fff; font-weight: 800; padding: 6px 14px; font-size: 15px; letter-spacing: .06em; }
+.air-pc { font-style: italic; font-weight: 900; font-size: 34px; color: var(--rosso-hot); }
+.air-name { font-weight: 900; font-size: 32px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.air-cam, .air-mode { display: flex; flex-direction: column; gap: 2px; text-align: right; }
+.air small { color: var(--steel); font-size: 14px; }
+.air b { font-size: 20px; font-weight: 700; }
+.air-mode b.m-auto { color: var(--verde); } .air-mode b.m-manual { color: var(--giallo); }
+.auto { height: 60px; padding: 0 24px; background: var(--bianco); color: #000; font-weight: 800; font-size: 18px; }
+.auto:active { background: var(--giallo); }
+
+.note { margin: 0; padding: 14px 20px; background: var(--giallo); color: #000; font-weight: 700; font-size: 18px; }
+.note[hidden] { display: none; }
+
+/* PC tiles */
+.pcs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.pc {
+  position: relative; overflow: hidden; text-align: left; min-height: 190px; padding: 18px 20px 20px;
+  background: rgba(20,20,21,.94); border: 1px solid #2a2a2c; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  transition: background .2s, border-color .2s, transform .15s;
+}
+.pc:active { transform: scale(.98); }
+.pc .n { display: flex; align-items: baseline; justify-content: space-between; }
+.pc .n b { font-stretch: 125%; font-style: italic; font-weight: 900; font-size: 58px; line-height: .9; }
+.pc .n span { color: var(--steel); font-size: 15px; font-weight: 600; }
+.pc .who { font-stretch: 112%; font-weight: 800; font-size: 24px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pc .meta { display: flex; gap: 14px; color: var(--steel); font-size: 16px; font-variant-numeric: tabular-nums; }
+.pc .meta .p { color: var(--bianco); font-weight: 700; }
+.pc.onair { background: var(--rosso); border-color: var(--rosso); }
+.pc.onair .n span, .pc.onair .meta { color: rgba(255,255,255,.85); }
+.pc.onair::after { content: "On air"; position: absolute; top: 18px; right: 18px; font-size: 13px; font-weight: 800; letter-spacing: .06em; background: #fff; color: var(--rosso); padding: 3px 9px; }
+.pc.onair .n span { visibility: hidden; }
+.pc.out { opacity: .4; }
+.pc.out .who { color: var(--steel); }
+.pc.wait { animation: wait .5s steps(2) infinite; }
+@keyframes wait { 50% { border-color: var(--bianco); background: #2d2d30; } }
+
+/* cameras */
+.cams { display: flex; gap: 10px; align-items: stretch; }
+.cam-row { flex: 1; display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+.cam { height: 58px; background: rgba(22,22,23,.94); border: 1px solid #2f2f31; font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 8px; }
+.cam.onair { background: var(--bianco); color: #000; border-color: var(--bianco); }
+.cam.next { flex: 0 0 auto; padding: 0 22px; }
+.cam.wait { animation: wait .5s steps(2) infinite; }
+
+.bc.off .pcs, .bc.off .cams, .bc.off .air { opacity: .35; pointer-events: none; filter: grayscale(1); }
+.bc.idle .cams { opacity: .35; pointer-events: none; }
+
+.toast { position: fixed; z-index: 50; left: 50%; bottom: 30px; transform: translate(-50%, 220%); visibility: hidden; background: var(--giallo); color: #000; padding: 16px 26px; font-size: 18px; font-weight: 600; transition: transform .4s var(--ease-out); }
+.toast.on { transform: translate(-50%, 0); visibility: visible; }
+
+@media (max-width: 900px) {
+  .pcs { grid-template-columns: repeat(2, 1fr); }
+  .cam-row { grid-template-columns: repeat(4, 1fr); }
+  .cams { flex-direction: column; } .cam.next { height: 58px; }
+  .air { grid-template-columns: auto 1fr auto; } .air .tag, .air-cam { display: none; } .air .auto { grid-column: 1 / -1; }
+  .top .liwa { display: none; }
+}

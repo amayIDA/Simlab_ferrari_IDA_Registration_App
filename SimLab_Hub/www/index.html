@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>LIWA 2027</title>
+<link rel="preload" href="assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/app.css">
+<script>if (/^\/(leaderboard|board)\/?$/i.test(location.pathname)) location.replace('/leaderboard.html');
+if (/^\/admin\/?$/i.test(location.pathname)) location.replace('/admin.html');
+if (/^\/broadcast\/?$/i.test(location.pathname)) location.replace('/broadcast.html');</script>
+</head>
+<body class="grain">
+<div class="dunes" id="dunes"></div>
+<div class="wipe" id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<!-- invisible staff button, top left on every screen: hold 1 s = staff console, hold 3 s = seats panel -->
+<button class="hotspot" id="hotspot" aria-label="Staff: hold"></button>
+
+<!-- top bar: brand mark (hold for staff), shift lights, hub signal -->
+<header class="bar" id="bar">
+  <button class="mark" id="mark" aria-label="Hold for staff">
+    <img class="mark-logo" src="assets/ferrari-world.png" alt="Ferrari World Yas Island, Abu Dhabi">
+    <span class="wide" id="eventName" hidden>LIWA 2027</span>
+  </button>
+  <div class="shift" id="shift" aria-hidden="true"></div>
+  <div class="bar-right"><div class="signal" id="signal" title="Hub"><i></i></div><img class="liwa-logo" src="assets/liwa2027.svg" alt="LIWA 2027"></div>
+</header>
+
+<main id="app">
+
+  <!-- 0. tablet setup: manager PIN -->
+  <section class="screen" data-screen="pin">
+    <div class="pin-wrap">
+      <h2 class="wide" id="pinTitle">Staff PIN</h2>
+      <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
+      <div class="pad" id="pad"></div>
+      <button class="ghost" id="pinCancel" hidden>Back to start</button>
+    </div>
+  </section>
+
+  <!-- 1. attract -->
+  <section class="screen" data-screen="home">
+    <div class="hero">
+      <h1 class="hero-title" id="heroTitle"><img src="assets/ferrari-world.png" alt="Ferrari World Yas Island, Abu Dhabi"></h1>
+      <div class="race-tabs" id="raceTabs" role="tablist"></div>
+      <p class="hero-fast" id="heroFast" hidden></p>
+      <button class="go" id="start"><span>Start</span></button>
+      <button class="ghost again" id="again">Raced before? Use your mobile</button>
+    </div>
+  </section>
+
+  <!-- 2. name -->
+  <section class="screen" data-screen="name">
+    <form class="ask" id="fName" autocomplete="off">
+      <label class="q wide" for="iName">Your name</label>
+      <input id="iName" class="big" maxlength="40" autocapitalize="words" spellcheck="false" enterkeyhint="next" placeholder="Ahmed Al Mansoori">
+      <p class="hint" id="hName">English letters, please</p>
+      <div class="row"><button type="button" class="ghost back">Back</button><button class="go small" type="submit"><span>Next</span></button></div>
+    </form>
+  </section>
+
+  <!-- returning driver: mobile only -->
+  <section class="screen" data-screen="verify">
+    <form class="ask" id="fVerify" autocomplete="off">
+      <label class="q wide" for="iVerify">Your mobile</label>
+      <input id="iVerify" class="big num" type="tel" inputmode="tel" maxlength="20" enterkeyhint="go" placeholder="050 123 4567">
+      <p class="hint" id="hVerify">The number you registered with</p>
+      <div class="row"><button type="button" class="ghost back">Back</button>
+        <button type="button" class="ghost found-none" id="verifyNew" hidden>Register instead</button>
+        <button class="go small" type="submit" id="verifyGo"><span>Continue</span></button></div>
+    </form>
+  </section>
+
+  <!-- mobile + consent -->
+  <section class="screen" data-screen="phone">
+    <form class="ask" id="fPhone" autocomplete="off">
+      <label class="q wide" for="iPhone">Mobile</label>
+      <input id="iPhone" class="big num" type="tel" inputmode="tel" maxlength="20" enterkeyhint="next" placeholder="050 123 4567">
+      <button type="button" class="consent" id="consent" role="switch" aria-checked="false">
+        <span class="toggle"><i></i></span>
+        <span>I agree to LIWA 2027 keeping my name and number for this event</span>
+      </button>
+      <p class="hint" id="hPhone"></p>
+      <div class="row"><button type="button" class="ghost back">Back</button><button class="go small" type="submit" id="phoneGo"><span>Next</span></button></div>
+    </form>
+  </section>
+
+  <!-- 6. racing PC -->
+  <section class="screen" data-screen="seat">
+    <div class="ask wide-ask">
+      <p class="hello wide" id="seatHello" hidden></p>
+      <p class="q wide">Pick your seat</p>
+      <div class="seats kiosk-seats" id="kSeats"></div>
+      <p class="hint" id="hSeat"></p>
+      <div class="row"><button type="button" class="ghost back">Back</button><button class="ghost" id="seatSkip">Staff will seat me</button></div>
+    </div>
+  </section>
+
+  <!-- 7. lights out: the code -->
+  <section class="screen" data-screen="done">
+    <div class="lights" id="lights"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="reveal" id="reveal">
+      <p class="who wide" id="dWho"></p>
+      <p class="big-label" id="dBigLabel">Seat</p>
+      <p class="code num wide" id="dBig"></p>
+      <p class="ready" id="dReady"></p>
+      <div class="facts">
+        <div><span>Race</span><b class="wide" id="dMode"></b></div>
+        <div id="dCodeBox"><span id="dCodeLabel">Backup code</span><b class="wide num" id="dCode"></b></div>
+      </div>
+      <button class="go small" id="doneBtn"><span>Done</span></button>
+    </div>
+  </section>
+
+  <!-- staff -->
+  <section class="screen staff" data-screen="staff">
+    <nav class="tabs" id="tabs">
+      <button data-tab="seats" class="on">Seats</button>
+      <button data-tab="people">Drivers</button>
+      <button data-tab="director">Director</button>
+      <button data-tab="times">Times</button>
+      <span class="sp"></span>
+      <span class="status" id="sStatus"></span>
+      <button class="music" id="musicBtn">Music on</button>
+      <button class="exit" id="exitStaff">Kiosk</button>
+    </nav>
+
+    <div class="pane on" data-pane="seats">
+      <div class="lock" id="lockBar" hidden>Race running. Seats are locked.</div>
+      <div class="seats staff-seats" id="sSeats"></div>
+    </div>
+
+    <div class="pane" data-pane="people">
+      <div class="tools">
+        <input id="pSearch" class="field" placeholder="Search name, code, phone" type="search">
+        <button class="pill" id="pNew">New driver</button>
+        <a class="pill" id="pCsv" target="_blank">Hub CSV</a>
+        <a class="pill" id="pCsv2" target="_blank">Full export</a>
+      </div>
+      <div class="plist" id="pList"></div>
+    </div>
+
+    <div class="pane" data-pane="director">
+      <div class="dir" id="dir">
+        <div class="onair" id="onAir"></div>
+        <div class="dir-grid">
+          <div class="blk">
+            <div class="btns3">
+              <button class="act red" data-cmd="auto">Reset to auto</button>
+              <button class="act" data-cmd="prev_driver">Previous driver</button>
+              <button class="act" data-cmd="next_driver">Next driver</button>
+              <button class="act" data-cmd="next_camera">Next camera</button>
+            </div>
+            <div class="pos" id="posBtns"></div>
+            <h4>Drivers</h4>
+            <div class="dlist" id="dList"></div>
+          </div>
+          <div class="blk">
+            <h4>Cameras</h4>
+            <div class="cams" id="cams"></div>
+            <h4>Director</h4>
+            <button class="sw" id="autoDir" role="switch"><span class="toggle"><i></i></span>Auto director</button>
+            <label class="sl">Minimum shot <b id="minShotV"></b><input type="range" id="minShot" min="3" max="30" step="1"></label>
+            <label class="sl">Back to auto after <b id="autoRetV"></b><input type="range" id="autoRet" min="0" max="180" step="5"></label>
+            <h4>On screen</h4>
+            <div class="ovs" id="ovs"></div>
+            <div class="btns2">
+              <button class="act" id="resToggle">Results board</button>
+              <button class="act" data-cmd="results_next">Next page</button>
+            </div>
+          </div>
+        </div>
+        <div class="dir-off" id="dirOff" hidden></div>
+      </div>
+    </div>
+
+    <div class="pane" data-pane="times">
+      <div class="tools">
+        <div class="seg" id="tSeg"></div>
+        <a class="pill" id="boardLink" href="/leaderboard.html" target="_blank">Open leaderboard</a>
+        <a class="pill" href="/admin.html" target="_blank">Analytics</a>
+      </div>
+      <div class="tlist" id="tList"></div>
+    </div>
+  </section>
+</main>
+
+<!-- sheets and dialogs -->
+<div class="sheet" id="sheet" hidden><div class="sheet-card" id="sheetCard"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/common.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

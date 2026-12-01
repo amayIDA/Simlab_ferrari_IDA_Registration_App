@@ -1,0 +1,48 @@
+{
+  "event": "LIWA 2027",
+  "modes": [
+    {
+      "id": "HOTLAP",
+      "label": "Hot lap"
+    },
+    {
+      "id": "TOURNAMENT",
+      "label": "Tournament"
+    }
+  ],
+  "defaultMode": "HOTLAP",
+  "defaultCity": "UAE",
+  "kiosk": {
+    "idleSeconds": 60,
+    "doneSeconds": 30
+  },
+  "leaderboard": {
+    "boards": [
+      {
+        "mode": "HOTLAP",
+        "title": "Hot lap"
+      },
+      {
+        "mode": "TOURNAMENT",
+        "title": "Tournament"
+      },
+      {
+        "session": "practice",
+        "title": "Practice"
+      },
+      {
+        "session": "qualify",
+        "title": "Qualifying"
+      }
+    ],
+    "rotateSeconds": 15,
+    "rows": 10,
+    "day": "",
+    "background": "auto"
+  },
+  "music": {
+    "src": "assets/music.mp3",
+    "volume": 0.2
+  },
+  "background": "drift"
+}

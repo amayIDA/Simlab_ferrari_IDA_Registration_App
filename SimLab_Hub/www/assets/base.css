@@ -1,0 +1,53 @@
+/* LIWA 2027 - shared tokens, type and the dune backdrop (tablet app + leaderboard) */
+@font-face { font-family: "Saira"; src: url("fonts/saira.woff2") format("woff2"); font-weight: 100 900; font-stretch: 50% 125%; font-style: normal; font-display: block; }
+@font-face { font-family: "Saira"; src: url("fonts/saira-italic.woff2") format("woff2"); font-weight: 100 900; font-stretch: 50% 125%; font-style: italic; font-display: block; }
+
+:root {
+  --rosso: #D40000;        /* Rosso Corsa */
+  --rosso-hot: #FF1A0D;
+  --rosso-deep: #6E0000;
+  --nero: #000000;
+  --carbon: #161617;
+  --graphite: #2A2A2C;
+  --steel: #8A8A8F;
+  --sabbia: #D9B382;       /* Liwa sand */
+  --giallo: #FFD100;       /* Giallo Modena: live and record signals */
+  --verde: #18C964;
+  --bianco: #F4F4F2;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-snap: cubic-bezier(.7, 0, .2, 1);
+  --slant: 12deg;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: var(--nero); color: var(--bianco); }
+body {
+  font-family: "Saira", system-ui, sans-serif; font-stretch: 100%; font-weight: 400;
+  -webkit-font-smoothing: antialiased; overscroll-behavior: none; overflow: hidden;
+  -webkit-user-select: none; user-select: none; touch-action: manipulation;
+}
+input, textarea { -webkit-user-select: text; user-select: text; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; padding: 0; }
+:focus-visible { outline: 3px solid var(--giallo); outline-offset: 3px; }
+
+.wide { font-stretch: 125%; }
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+
+/* ---------- dune contour backdrop (canvas; see dunes() in common.js) */
+.dunes { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; contain: strict; }
+.dunes-in { position: absolute; inset: -3%; opacity: .55; animation: drift 40s ease-in-out infinite alternate; will-change: transform; transform: translateZ(0); }
+.dunes canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dunes.still .dunes-in { animation: none; }
+.dunes.still .d-wind { display: none; }
+@keyframes drift { from { transform: translate3d(-2%, 1%, 0); } to { transform: translate3d(2%, -1%, 0); } }
+
+/* fine grain, static (no blend mode: blending a full-screen layer is costly on tablets) */
+.grain::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: .05;
+  background-image: radial-gradient(rgba(255,255,255,.6) 1px, transparent 1px); background-size: 3px 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
